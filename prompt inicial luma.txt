@@ -1,0 +1,148 @@
+OpenCode · Construí LUMA v1, prototipo frontend de Jurne Studio
+1. Objetivo del proyecto
+Construí LUMA, una aplicación web de reservas y seguimiento de sesiones para centros pequeños de estética y bienestar. Es un producto de Jurne Studio, pensado inicialmente para negocios argentinos de una sede, con 2 a 5 profesionales y una persona que organiza los turnos.
+
+LUMA reúne en una misma agenda los turnos que carga recepción y los que reservan las clientas. También permite ver cuántas sesiones le quedan a cada clienta y quién debería volver pero todavía no tiene fecha.
+
+La escena principal de la demo es esta: recepción abre el turno de una clienta, marca su sesión como realizada, ve el progreso actualizado y puede agendar la próxima visita o compartir un enlace para que la clienta elija horario. Si queda sin fecha, recepción puede retomarla desde Próximas sesiones.
+
+Implementá el prototipo completo en el proyecto. Necesito un resultado navegable, responsive y funcional con datos de ejemplo, listo para mostrar el diseño, probar los flujos y pasarle el frontend a otro desarrollador.
+2. Alcance técnico
+Esta entrega es solo frontend. El acceso, los datos, las reservas y los enlaces funcionan en modo demostración, con persistencia local. Prepará el código para que más adelante otro desarrollador pueda conectar el backend y la autenticación real.
+- Si el proyecto ya tiene stack, estructura o componentes, respetá esa base. Si está vacío, usá React, TypeScript, Vite y React Router, con íconos lineales de Lucide o de la biblioteca existente.
+- Implementá rutas navegables para el panel, el portal público y el enlace de próxima sesión. Las rutas deben soportar acceso directo y recarga en el entorno de la demo.
+- Usá localStorage para persistir y sincronizar los cambios entre pantallas y pestañas del mismo navegador y origen. Precargá los datos iniciales una sola vez.
+- Compartí la lógica de disponibilidad, turnos y tratamientos entre panel y portal. Mantené esa lógica separada de los componentes visuales y centralizá el acceso a los datos de demo.
+- El proyecto debe correr localmente sin credenciales, variables de entorno, base de datos ni servicios externos. El mensaje para WhatsApp se prepara como acción manual.
+- Usá español rioplatense y formatos de Argentina para fecha, horario, teléfono y moneda. Mostrá horarios en formato de 24 horas.
+3. Dirección de arte · Glowy, luminoso y holográfico
+Hay dos referencias adjuntas. El hero de Jurne define la luz, la tipografía y la materialidad. El concepto de LUMA define la composición de la agenda, la grilla liviana y los bloques pastel.
+
+La aplicación tiene que verse blanca, nacarada y holográfica desde el primer pantallazo. Buscá el efecto de luz atravesando capas curvas de vidrio, con reflejos perlados que cambian suavemente de azul hielo a lavanda y rosa. Trabajá con un fondo casi blanco, curvas amplias que salen del encuadre, bordes blancos iluminados y halos difusos. El efecto tiene que ser perceptible en una captura estática.
+Cómo aplicar la luz
+Pantalla	Tratamiento visual
+Acceso	La expresión más cercana al hero de Jurne. Fondo casi blanco con curvas amplias en el lateral, reflejos superpuestos y formulario sobre una superficie clara. En móvil, conservá un recorte del efecto detrás de la cabecera.
+Panel	Fondo general perla con un reflejo lavanda y azul visible en el perímetro de la agenda, más un toque rosa en una esquina. Sidebar y topbar claros, con translucidez suave. La grilla y las superficies de lectura tienen fondo blanco.
+Próximas sesiones	Misma atmósfera del panel. Reflejo suave en la cabecera y barras de progreso lavanda. Los datos y acciones se leen primero.
+Portal público	Cabecera luminosa con la identidad del centro sobre un fondo nacarado. Las opciones, horarios y formularios se apoyan en superficies claras y sólidas.
+Confirmación	Un halo perla más visible enmarca el resultado. Sumá un ícono lineal y un resumen limpio de la reserva.
+
+
+Construí el fondo con capas CSS, gradientes amplios, curvas y reflejos que puedas mantener como parte del sistema visual. Evitá la estética de neón, los degradados saturados, los fondos grises dominantes y la combinación genérica de tarjetas rosas. La referencia es el brillo suave de Jurne sobre una interfaz blanca. Si incorporás movimiento en la luz, que sea muy sutil y respete prefers-reduced-motion.
+Paleta y tipografía
+Uso	Color
+Grafito para títulos y acciones primarias	#111318
+Blanco para superficies de trabajo	#FFFFFF
+Gris perla para grilla, bordes y divisores	#ECEEF2
+Gris de lectura secundaria	#626875
+Violeta para foco, selección y filtros activos	#725CB3
+Lavanda para bloques de turno y reflejos	#EAE3F5
+Lavanda muy clara para fondos suaves	#F7F4FC
+Rosa perla para bloques de turno y reflejos	#F3E5F0
+Azul hielo para bloques de turno y reflejos	#E2E6FB
+
+
+- Syne para la marca LUMA y los títulos destacados de acceso, onboarding y portal.
+- Urbanist para la navegación, la agenda, los formularios, los botones y los textos operativos.
+- Botón primario grafito con texto blanco, como en Jurne. Secundario blanco con borde perla. Usá violeta para la fecha u hora seleccionada, el foco y los filtros activos.
+- Radios de 10–12 px en controles, 14–18 px en tarjetas y 18–24 px en superficies principales. Los bloques de turno tienen un radio más discreto.
+- Usá una escala de espaciado de 4, 8, 12, 16, 24, 32, 48 y 64 px, sombras difusas y un solo estilo de iconografía.
+- Tomá «Una semana en equilibrio» y el marco de navegador de la captura como recursos de portfolio. Dentro de la app, usá títulos operativos como Agenda y Próximas sesiones.
+4. Estructura y navegación
+En desktop, diseñá una aplicación con sidebar claro, barra superior liviana y una superficie principal amplia. La pantalla de inicio del panel es Agenda. El resumen de la jornada vive dentro de esa vista.
+
+El menú sigue este orden:
+1. Agenda
+2. Próximas sesiones
+3. Clientes
+4. Servicios
+5. Equipo
+6. Configuración
+En móvil, dejá a mano Agenda, Próximas sesiones y Nuevo turno. Agrupá el resto en un menú accesible. Desde el panel tiene que ser fácil abrir y copiar el enlace del portal público.
+5. Pantallas del panel
+5.1 Acceso
+Pantalla de dos columnas en desktop. De un lado, marca LUMA, título, formulario de acceso demo y botón Entrar a la demo. Del otro, una composición abstracta con luz nacarada. El botón abre un centro de ejemplo listo para explorar, sin pedir usuario ni contraseña. Si se usa el formulario, indicá que el acceso es simulado.
+5.2 Configuración inicial
+Flujo breve para configurar los datos del centro, crear un servicio, asociar una profesional y definir horarios. Cerrá con una vista del enlace de reservas y las acciones Copiar enlace y Abrir portal. Dejá este recorrido disponible desde el acceso como alternativa a entrar a la demo precargada. Los datos ingresados deben verse reflejados en el centro configurado.
+5.3 Agenda
+Esta pantalla es la portada funcional de LUMA y debe funcionar como captura principal para el portfolio.
+- Cabecera con Agenda, fecha legible, botón Hoy, navegación de fechas, selector Día / Semana, filtro por profesional y botón grafito Nuevo turno.
+- Resumen compacto con la cantidad de turnos del día y sus estados relevantes. Dejá que la agenda ocupe la mayor parte del espacio visible.
+- En Día, usá columnas por profesional y filas horarias. En Semana, usá columnas por día y filtro por profesional para mantener la grilla clara.
+- Los turnos se distinguen con lavanda, rosa perla o azul hielo según la categoría del servicio. Mostrá el estado mediante una etiqueta con texto, independientemente del color del bloque.
+- En cada turno priorizá nombre de la clienta, servicio y hora. Representá bloqueos y horas fuera de atención de forma diferenciada.
+- Permitir crear un turno desde Nuevo turno o desde un espacio disponible de la grilla, usando la fecha, hora y profesional como datos iniciales cuando corresponda.
+- En móvil, usá una lista diaria agrupada por horario, con selector de fecha y filtro por profesional. Evitá el desplazamiento horizontal de la pantalla.
+5.4 Nuevo turno y detalle
+El formulario debe permitir elegir una clienta existente o crear un contacto básico, elegir servicio y profesional, seleccionar un horario disponible y vincular el turno a un tratamiento activo cuando corresponda.
+
+En desktop, abrí el detalle en un panel lateral. En móvil, usá una vista amplia de pantalla completa. Mostrá clienta, servicio, profesional, fecha, hora y estado. Incluí las acciones Reprogramar, Cancelar turno, Marcar como realizado y Marcar inasistencia, según el estado del turno.
+
+Si el turno corresponde a un tratamiento, mostrá el progreso, por ejemplo 3 de 6 sesiones realizadas. Al completar la sesión, actualizá ese progreso en el momento y ofrecé Agendar próxima sesión y Compartir enlace cuando queden sesiones.
+5.5 Próximas sesiones
+Esta vista tiene que mostrar qué clientas requieren seguimiento y permitir actuar desde el listado. Cada tratamiento muestra clienta, servicio, progreso, fecha sugerida y próximo turno si existe.
+
+Usá tres filtros visibles:
+- Para contactar · Quedan sesiones, la fecha sugerida llegó o pasó y todavía no hay turno.
+- Sin turno · Quedan sesiones y la clienta todavía no tiene una reserva futura.
+- Con turno · Hay una próxima sesión confirmada.
+Permití buscar por clienta y abrir su ficha. Para tratamientos activos sin turno, ofrecé Agendar, Copiar enlace y Preparar WhatsApp con un texto breve editable desde el propio WhatsApp. Mostrá un estado vacío útil para cada filtro.
+5.6 Clientes
+Listado con buscador por nombre o teléfono y alta de clienta. La ficha incluye datos de contacto, historial de turnos y tratamientos activos o finalizados.
+
+Desde la ficha permití registrar un tratamiento, indicando servicio, total de sesiones, sesiones ya realizadas, fecha de la última sesión cuando corresponda e intervalo en días. Mostrá el progreso, el saldo y la próxima fecha. Ofrecé reservar desde la ficha con la clienta y el tratamiento ya seleccionados.
+5.7 Servicios
+Listado con nombre, categoría, duración, precio de referencia opcional, profesionales habilitadas y visibilidad en el portal. Permitir crear, editar y desactivar servicios. El catálogo público debe reflejar esos cambios. Conservá la información de servicios desactivados en los turnos ya creados y el historial.
+5.8 Equipo
+Listado de profesionales con servicios asignados y horarios de atención. Permitir alta, edición, configuración por día de la semana y bloqueos puntuales. La agenda y el portal tienen que reflejar la disponibilidad resultante.
+5.9 Configuración
+Datos básicos del establecimiento, contacto, enlace público, acción para copiarlo y acceso para abrir el portal. Los cambios de nombre y datos visibles se reflejan en la cabecera pública. Incluí acceso a la configuración inicial.
+6. Portal público de reservas
+Diseñalo mobile first. La clienta abre un enlace, entiende qué centro está visitando y completa la reserva sin cuenta. Usá una cabecera compacta y una columna con espacio para leer y tocar cómodamente.
+1. Elegir servicio. Nombre, descripción breve, duración y precio de referencia si está configurado.
+2. Elegir profesional y horario. Ofrecé una profesional específica o Cualquier profesional disponible. Mostrá fechas y horarios compatibles con el servicio.
+3. Completar datos. Pedí nombre y teléfono, con correo opcional. Mostrá el resumen antes de confirmar y conservá las selecciones al volver a un paso anterior.
+4. Confirmación. Mostrá que el turno quedó agendado, con servicio, fecha, hora y profesional asignada. El turno aparece en el panel en el mismo navegador y origen.
+Implementá también un enlace de demo para reservar la siguiente sesión. El enlace abre el portal con el servicio y el tratamiento ya asociados, y ofrece los horarios correspondientes. Incluí un enlace precargado reproducible para mostrar este flujo. Para enlaces creados con datos locales, contemplá que el tratamiento puede existir solo en el navegador de origen. Si el dato falta o el enlace ya no admite una reserva, mostrá un mensaje claro y una salida al portal.
+7. Reglas funcionales de la demo
+- Estados de turno: Confirmado, Realizado, Cancelado y No asistió. Los turnos nuevos se crean como Confirmados.
+- Disponibilidad: calculá horarios según duración completa del servicio, profesionales habilitadas, horario laboral, bloqueos y reservas confirmadas. Si se eligió cualquier profesional, asigná una que esté disponible para todo el intervalo.
+- Guardado: releé el estado local y verificá disponibilidad antes de confirmar un turno. Ante un conflicto, conservá los demás datos del formulario y ofrecé volver a elegir el horario.
+- Reprogramación: conservá el turno anterior hasta que el nuevo horario se guarde correctamente. Al validar, excluí del cálculo el turno que se está moviendo.
+- Cancelación e inasistencia: liberan el horario cuando corresponde y conservan el saldo de sesiones. Si se cae la próxima reserva de un tratamiento activo, vuelve a aparecer en el seguimiento.
+- Consumo de sesión: solo se registra al marcar como realizado un turno vinculado a un tratamiento. Asegurá que una misma acción cuente una sola vez y que el progreso nunca supere el total.
+- Seguimiento: calculá la fecha sugerida desde la última sesión realizada y el intervalo configurado. Cuando se alcanza el total, marcá el tratamiento como finalizado y conservalo en el historial.
+- Próxima reserva: para este prototipo, permití una próxima sesión confirmada por tratamiento. Si ya existe, mostrala con opción de reprogramar desde el panel. Esto mantiene clara la relación entre saldo, agenda y seguimiento.
+8. Componentes, estados y accesibilidad
+Creá componentes reutilizables para botones, campos, selectores, navegación de fechas, tarjetas de turno, etiquetas de estado, paneles laterales, diálogos, barras de progreso, mensajes de error y confirmaciones. Centralizá colores, radios, sombras y superficies translúcidas en tokens de diseño.
+- Agregá feedback al guardar, copiar un enlace, completar una sesión y cancelar.
+- Incluí errores junto a los campos, jornadas sin reservas, búsqueda sin resultados, horarios agotados y enlaces de sesión que no se pueden usar.
+- Confirmá las cancelaciones. Conservá los datos ingresados cuando haya un error recuperable.
+- Usá etiquetas visibles, foco perceptible, accesibilidad por teclado, contraste legible y áreas táctiles cómodas.
+- Las transiciones deben ser cortas y suaves, especialmente en apertura de paneles, selección de horario y confirmación. Respetá la preferencia de movimiento reducido.
+- Revisá el producto desde 360 px de ancho, además de tablet y desktop. En móvil, los formularios y paneles deben admitir contenido largo y mantener accesible la acción principal.
+9. Datos de demostración
+Creá un centro ficticio de Córdoba con 3 profesionales, 5 o 6 servicios y varias clientas. Usá servicios creíbles, como depilación láser por zona, limpieza facial, drenaje linfático y tratamientos corporales. Incluí duraciones variadas para que se vea cómo se comporta la agenda.
+
+Generá las fechas iniciales en relación con el día actual y precargá:
+- Una jornada con turnos en varias columnas y un bloqueo visible.
+- Una clienta cuyo turno de hoy se pueda marcar como realizado para probar el flujo principal.
+- Un tratamiento con sesiones pendientes que ya necesita contacto.
+- Un tratamiento con próxima sesión confirmada.
+- Un tratamiento finalizado para consultar en el historial.
+- Días con disponibilidad suficiente para reservar desde el portal y probar un conflicto.
+Usá nombres, teléfonos y datos ficticios. Prepará la demo para que la primera visita al panel ya muestre una jornada creíble y visualmente equilibrada.
+10. Alcance de esta versión y verificación
+El alcance cubre acceso demo, configuración inicial, agenda, turnos, sesiones, servicios, equipo, clientes, configuración y portal público. Postergá cobros y señas, venta de packs, WhatsApp automático, cabinas y aparatología, fichas clínicas, inventario, facturación, analítica avanzada, multisucursal y app nativa. Mostrá en la interfaz únicamente acciones disponibles en esta demo.
+
+Antes de entregar, verificá estos recorridos:
+1. Entrar a la demo y crear un turno desde Agenda.
+2. Reservar desde el portal y comprobar que el turno aparece en el panel.
+3. Completar una sesión y comprobar que el progreso aumenta una sola vez.
+4. Agendar la próxima sesión desde el detalle o desde el enlace de demo.
+5. Cancelar esa continuación y comprobar que se libera el horario y vuelve a aparecer en seguimiento.
+6. Intentar confirmar un horario que se ocupó y poder volver a elegir sin repetir el formulario.
+7. Editar la disponibilidad de una profesional y comprobar el cambio en el portal.
+8. Volver a cargar el proyecto y comprobar que se mantienen los cambios.
+9. Revisar que Agenda, Próximas sesiones y el portal se puedan usar a 360 px y que el efecto luminoso y holográfico se reconozca también en móvil.
+Entregá el frontend implementado, con la compilación verificada e indicaciones breves para correrlo y abrir el panel, el portal público y el enlace de próxima sesión de ejemplo.
